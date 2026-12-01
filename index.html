@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f1">
+  <meta name="description" content="Dein ruhiger, persönlicher Lernplatz für Dänisch.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="review.css">
+  <title>lille — Dänisch lernen</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="lille Startseite"><span class="brand-mark">l</span><span>lille<span class="brand-dot">.</span></span></a>
+      <div class="side-label">DEIN LERNPLATZ</div>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Übersicht</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span>Wortschatz <span id="nav-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="import"><span class="nav-icon">＋</span>Importieren</button>
+      </nav>
+      <div class="side-bottom"><div class="offline-pill"><span class="status-dot"></span>Deine Daten bleiben hier</div><div class="side-note">Kleine Schritte.<br>Stærke fremskridt.</div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">l</span> lille<span class="brand-dot">.</span></div><div class="topbar-spacer"></div><div class="streak-chip"><span>✳</span><span id="streak-count">0</span><small>Tage am Stück</small></div><button id="install-button" class="icon-button install-button" hidden title="App installieren">↓ <span>Installieren</span></button></header>
+      <section id="view-home" class="view active-view"></section>
+      <section id="view-library" class="view"></section>
+      <section id="view-import" class="view"></section>
+      <section id="view-study" class="view"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="file-input" type="file" accept="application/pdf,image/*,.csv,.txt" capture="environment" multiple hidden>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
